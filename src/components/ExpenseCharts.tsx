@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import React from 'react';
+import React from "react";
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -11,9 +11,9 @@ import {
   Tooltip,
   Legend,
   ArcElement,
-} from 'chart.js';
-import { Line, Doughnut } from 'react-chartjs-2';
-import { MonthlyExpense, CategoryExpense } from '@/lib/data';
+} from "chart.js";
+import { Line, Doughnut } from "react-chartjs-2";
+import { MonthlyExpense, CategoryExpense } from "@/lib/data";
 
 ChartJS.register(
   CategoryScale,
@@ -31,15 +31,18 @@ interface ExpenseChartsProps {
   categoryExpenses: CategoryExpense[];
 }
 
-export default function ExpenseCharts({ monthlyExpenses, categoryExpenses }: ExpenseChartsProps) {
+export default function ExpenseCharts({
+  monthlyExpenses,
+  categoryExpenses,
+}: ExpenseChartsProps) {
   const lineData = {
-    labels: monthlyExpenses.map(item => item.month),
+    labels: monthlyExpenses.map((item) => item.month),
     datasets: [
       {
-        label: 'Monthly Expenses',
-        data: monthlyExpenses.map(item => item.amount),
-        borderColor: 'rgb(59, 130, 246)',
-        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+        label: "Monthly Expenses",
+        data: monthlyExpenses.map((item) => item.amount),
+        borderColor: "rgb(59, 130, 246)",
+        backgroundColor: "rgba(59, 130, 246, 0.1)",
         tension: 0.4,
         fill: true,
       },
@@ -61,11 +64,11 @@ export default function ExpenseCharts({ monthlyExpenses, categoryExpenses }: Exp
       y: {
         beginAtZero: false,
         grid: {
-          color: 'rgba(0, 0, 0, 0.1)',
+          color: "rgba(0, 0, 0, 0.1)",
         },
         ticks: {
-          callback: function(value: unknown) {
-            return '$' + value;
+          callback: function (value: unknown) {
+            return "$" + value;
           },
         },
       },
@@ -78,13 +81,13 @@ export default function ExpenseCharts({ monthlyExpenses, categoryExpenses }: Exp
   };
 
   const doughnutData = {
-    labels: categoryExpenses.map(item => item.category),
+    labels: categoryExpenses.map((item) => item.category),
     datasets: [
       {
-        data: categoryExpenses.map(item => item.amount),
-        backgroundColor: categoryExpenses.map(item => item.color),
+        data: categoryExpenses.map((item) => item.amount),
+        backgroundColor: categoryExpenses.map((item) => item.color),
         borderWidth: 0,
-        cutout: '60%',
+        cutout: "60%",
       },
     ],
   };
@@ -94,7 +97,7 @@ export default function ExpenseCharts({ monthlyExpenses, categoryExpenses }: Exp
     maintainAspectRatio: false,
     plugins: {
       legend: {
-        position: 'right' as const,
+        position: "right" as const,
         labels: {
           usePointStyle: true,
           padding: 20,
@@ -107,15 +110,19 @@ export default function ExpenseCharts({ monthlyExpenses, categoryExpenses }: Exp
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
       {/* Monthly Expenses Trend */}
       <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Monthly Expenses Trend</h3>
+        <h3 className="text-lg font-semibold text-gray-900 mb-4">
+          Monthly Expenses Trend
+        </h3>
         <div className="h-64">
           <Line data={lineData} options={lineOptions} />
         </div>
       </div>
-      
+
       {/* Category-wise Expenses */}
       <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Category-wise Expenses</h3>
+        <h3 className="text-lg font-semibold text-gray-900 mb-4">
+          Category-wise Expenses
+        </h3>
         <div className="h-64">
           <Doughnut data={doughnutData} options={doughnutOptions} />
         </div>

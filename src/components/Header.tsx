@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { LogOut, User } from 'lucide-react';
+import { LogOut, User } from "lucide-react";
 
 export default function Header() {
   const handleLogout = () => {
     // Handle logout logic here
-    console.log('Logout clicked');
+    console.log("Logout clicked");
   };
 
   return (
@@ -14,7 +14,7 @@ export default function Header() {
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
         </div>
-        
+
         <div className="flex items-center space-x-4">
           <div className="flex items-center space-x-3">
             <div className="text-right">
@@ -24,7 +24,7 @@ export default function Header() {
               <User className="w-5 h-5 text-white" />
             </div>
           </div>
-          
+
           <button
             onClick={handleLogout}
             className="flex items-center space-x-2 text-blue-600 hover:text-blue-800 transition-colors"

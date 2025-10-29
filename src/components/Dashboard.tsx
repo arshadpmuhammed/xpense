@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import Header from './Header';
-import StatsCards from './StatsCards';
-import ExpenseCharts from './ExpenseCharts';
-import BudgetChart from './BudgetChart';
-import RecentExpenses from './RecentExpenses';
-import AddExpenseModal from './AddExpenseModal';
-import SetBudgetModal from './SetBudgetModal';
+import React, { useState } from "react";
+import Header from "./Header";
+import StatsCards from "./StatsCards";
+import ExpenseCharts from "./ExpenseCharts";
+import BudgetChart from "./BudgetChart";
+import RecentExpenses from "./RecentExpenses";
+import AddExpenseModal from "./AddExpenseModal";
+import SetBudgetModal from "./SetBudgetModal";
 import {
   sampleExpenses,
   monthlyExpensesData,
@@ -15,13 +15,15 @@ import {
   budgetData,
   stats,
   Expense,
-} from '@/lib/data';
+} from "@/lib/data";
 
 export default function Dashboard() {
   const [expenses, setExpenses] = useState(sampleExpenses);
   const [isAddExpenseModalOpen, setIsAddExpenseModalOpen] = useState(false);
   const [isSetBudgetModalOpen, setIsSetBudgetModalOpen] = useState(false);
-  const [currentBudgets, setCurrentBudgets] = useState<{ [key: string]: number }>({
+  const [currentBudgets, setCurrentBudgets] = useState<{
+    [key: string]: number;
+  }>({
     Food: 500,
     Transport: 300,
     Bills: 400,
@@ -39,7 +41,7 @@ export default function Dashboard() {
       id: Date.now().toString(),
       ...newExpense,
     };
-    setExpenses(prev => [expense, ...prev]);
+    setExpenses((prev) => [expense, ...prev]);
   };
 
   const handleSetBudget = (budgets: { [key: string]: number }) => {
@@ -57,7 +59,7 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
-      
+
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <StatsCards
           totalExpenses={stats.totalExpenses}
@@ -65,14 +67,14 @@ export default function Dashboard() {
           mostExpensedCategory={stats.mostExpensedCategory}
           leastExpensedCategory={stats.leastExpensedCategory}
         />
-        
+
         <ExpenseCharts
           monthlyExpenses={monthlyExpensesData}
           categoryExpenses={categoryExpensesData}
         />
-        
+
         <BudgetChart budgetData={budgetData} />
-        
+
         <RecentExpenses
           expenses={expenses}
           onAddExpense={handleOpenAddExpenseModal}

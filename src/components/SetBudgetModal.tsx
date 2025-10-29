@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { X } from 'lucide-react';
+import React, { useState } from "react";
+import { X } from "lucide-react";
 
 interface SetBudgetModalProps {
   isOpen: boolean;
@@ -10,10 +10,15 @@ interface SetBudgetModalProps {
   currentBudgets: { [key: string]: number };
 }
 
-export default function SetBudgetModal({ isOpen, onClose, onSubmit, currentBudgets }: SetBudgetModalProps) {
+export default function SetBudgetModal({
+  isOpen,
+  onClose,
+  onSubmit,
+  currentBudgets,
+}: SetBudgetModalProps) {
   const [budgets, setBudgets] = useState(currentBudgets);
 
-  const categories = ['Food', 'Transport', 'Bills', 'Entertainment', 'Other'];
+  const categories = ["Food", "Transport", "Bills", "Entertainment", "Other"];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,7 +27,7 @@ export default function SetBudgetModal({ isOpen, onClose, onSubmit, currentBudge
   };
 
   const handleBudgetChange = (category: string, value: string) => {
-    setBudgets(prev => ({
+    setBudgets((prev) => ({
       ...prev,
       [category]: parseFloat(value) || 0,
     }));
@@ -34,7 +39,9 @@ export default function SetBudgetModal({ isOpen, onClose, onSubmit, currentBudge
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
       <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-semibold text-gray-900">Set Monthly Budget</h2>
+          <h2 className="text-xl font-semibold text-gray-900">
+            Set Monthly Budget
+          </h2>
           <button
             onClick={onClose}
             className="text-gray-500 hover:text-gray-700"
@@ -44,14 +51,14 @@ export default function SetBudgetModal({ isOpen, onClose, onSubmit, currentBudge
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {categories.map(category => (
+          {categories.map((category) => (
             <div key={category}>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 {category} Budget ($)
               </label>
               <input
                 type="number"
-                value={budgets[category] || ''}
+                value={budgets[category] || ""}
                 onChange={(e) => handleBudgetChange(category, e.target.value)}
                 placeholder="0.00"
                 step="0.01"

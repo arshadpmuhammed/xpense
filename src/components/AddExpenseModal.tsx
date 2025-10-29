@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { X } from 'lucide-react';
+import React, { useState } from "react";
+import { X } from "lucide-react";
 
 interface AddExpenseModalProps {
   isOpen: boolean;
@@ -14,15 +14,19 @@ interface AddExpenseModalProps {
   }) => void;
 }
 
-export default function AddExpenseModal({ isOpen, onClose, onSubmit }: AddExpenseModalProps) {
+export default function AddExpenseModal({
+  isOpen,
+  onClose,
+  onSubmit,
+}: AddExpenseModalProps) {
   const [formData, setFormData] = useState({
-    category: '',
-    amount: '',
-    description: '',
-    date: new Date().toISOString().split('T')[0],
+    category: "",
+    amount: "",
+    description: "",
+    date: new Date().toISOString().split("T")[0],
   });
 
-  const categories = ['Food', 'Transport', 'Bills', 'Entertainment', 'Other'];
+  const categories = ["Food", "Transport", "Bills", "Entertainment", "Other"];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,18 +38,22 @@ export default function AddExpenseModal({ isOpen, onClose, onSubmit }: AddExpens
         date: formData.date,
       });
       setFormData({
-        category: '',
-        amount: '',
-        description: '',
-        date: new Date().toISOString().split('T')[0],
+        category: "",
+        amount: "",
+        description: "",
+        date: new Date().toISOString().split("T")[0],
       });
       onClose();
     }
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >
+  ) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
@@ -57,7 +65,9 @@ export default function AddExpenseModal({ isOpen, onClose, onSubmit }: AddExpens
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
       <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-semibold text-gray-900">Add New Expense</h2>
+          <h2 className="text-xl font-semibold text-gray-900">
+            Add New Expense
+          </h2>
           <button
             onClick={onClose}
             className="text-gray-500 hover:text-gray-700"
@@ -79,7 +89,7 @@ export default function AddExpenseModal({ isOpen, onClose, onSubmit }: AddExpens
               required
             >
               <option value="">Select a category</option>
-              {categories.map(category => (
+              {categories.map((category) => (
                 <option key={category} value={category}>
                   {category}
                 </option>
