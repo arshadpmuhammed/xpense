@@ -17,12 +17,6 @@ export interface MonthlyExpense {
   amount: number;
 }
 
-export interface CategoryExpense {
-  category: string;
-  amount: number;
-  color: string;
-}
-
 // Sample data
 export const sampleExpenses: Expense[] = [
   {
@@ -72,13 +66,6 @@ export const monthlyExpensesData: MonthlyExpense[] = [
   { month: "Jul", amount: 1900 },
   { month: "Aug", amount: 2200 },
   { month: "Sep", amount: 2100 },
-];
-
-export const categoryExpensesData: CategoryExpense[] = [
-  { category: "Food", amount: 450, color: "#3B82F6" },
-  { category: "Transport", amount: 200, color: "#06B6D4" },
-  { category: "Bills", amount: 400, color: "#F59E0B" },
-  { category: "Entertainment", amount: 150, color: "#EF4444" },
 ];
 
 export const budgetData: BudgetData[] = [

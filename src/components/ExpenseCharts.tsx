@@ -7,19 +7,22 @@ import {
   LinearScale,
   PointElement,
   LineElement,
+  BarElement,
   Title,
   Tooltip,
   Legend,
   ArcElement,
+  TooltipItem,
 } from "chart.js";
-import { Line, Doughnut } from "react-chartjs-2";
-import { MonthlyExpense, CategoryExpense } from "@/lib/data";
+import { Line, Bar, Pie } from "react-chartjs-2";
+import { MonthlyExpense } from "@/lib/data";
 
 ChartJS.register(
   CategoryScale,
   LinearScale,
   PointElement,
   LineElement,
+  BarElement,
   Title,
   Tooltip,
   Legend,
@@ -28,12 +31,14 @@ ChartJS.register(
 
 interface ExpenseChartsProps {
   monthlyExpenses: MonthlyExpense[];
-  categoryExpenses: CategoryExpense[];
+  monthlyCategoryData: {
+    [month: string]: { category: string; amount: number }[];
+  };
 }
 
 export default function ExpenseCharts({
   monthlyExpenses,
-  categoryExpenses,
+  monthlyCategoryData,
 }: ExpenseChartsProps) {
   const lineData = {
     labels: monthlyExpenses.map((item) => item.month),
@@ -47,6 +52,93 @@ export default function ExpenseCharts({
         fill: true,
       },
     ],
+  };
+
+  // Monthly Category Data for Grouped Bar Chart
+  const months = Object.keys(monthlyCategoryData);
+  const categories = ["Food", "Transport", "Bills", "Other"];
+  const categoryColors = {
+    Food: "rgba(54, 162, 235, 0.8)",
+    Transport: "rgba(75, 192, 192, 0.8)",
+    Bills: "rgba(255, 159, 64, 0.8)",
+    Other: "rgba(255, 99, 132, 0.8)",
+  };
+
+  const monthlyGroupedData = {
+    labels: months,
+    datasets: categories.map((category) => ({
+      label: category,
+      data: months.map((month) => {
+        const monthData = monthlyCategoryData[month] || [];
+        const categoryData = monthData.find(
+          (item) => item.category === category
+        );
+        return categoryData ? categoryData.amount : 0;
+      }),
+      backgroundColor: categoryColors[category as keyof typeof categoryColors],
+      borderRadius: 4,
+      maxBarThickness: 50,
+    })),
+  };
+
+  // Calculate total expenses per category for pie chart
+  const categoryTotals = categories.map((category) => {
+    return months.reduce((total, month) => {
+      const monthData = monthlyCategoryData[month] || [];
+      const categoryData = monthData.find((item) => item.category === category);
+      return total + (categoryData ? categoryData.amount : 0);
+    }, 0);
+  });
+
+  const pieData = {
+    labels: categories,
+    datasets: [
+      {
+        data: categoryTotals,
+        backgroundColor: categories.map(
+          (category) => categoryColors[category as keyof typeof categoryColors]
+        ),
+        borderWidth: 0,
+        cutout: "50%", // Creates the donut/ring effect
+      },
+    ],
+  };
+
+  const stackedBarOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: "top" as const,
+        labels: {
+          usePointStyle: true,
+          padding: 15,
+        },
+      },
+      title: {
+        display: false,
+      },
+    },
+    scales: {
+      x: {
+        stacked: false,
+        grid: {
+          display: false,
+        },
+      },
+      y: {
+        stacked: false,
+        beginAtZero: true,
+        grid: {
+          color: "rgba(0, 0, 0, 0.1)",
+        },
+        ticks: {
+          callback: function (value: unknown) {
+            return "$" + value;
+          },
+        },
+      },
+    },
   };
 
   const lineOptions = {
@@ -80,53 +172,70 @@ export default function ExpenseCharts({
     },
   };
 
-  const doughnutData = {
-    labels: categoryExpenses.map((item) => item.category),
-    datasets: [
-      {
-        data: categoryExpenses.map((item) => item.amount),
-        backgroundColor: categoryExpenses.map((item) => item.color),
-        borderWidth: 0,
-        cutout: "60%",
-      },
-    ],
-  };
-
-  const doughnutOptions = {
+  const pieOptions = {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
       legend: {
-        position: "right" as const,
+        position: "bottom" as const,
         labels: {
           usePointStyle: true,
           padding: 20,
+          pointStyle: "circle",
+          font: {
+            size: 12,
+          },
+        },
+      },
+      tooltip: {
+        callbacks: {
+          label: function (tooltipItem: TooltipItem<"pie">) {
+            const dataset = tooltipItem.dataset;
+            const total = dataset.data.reduce(
+              (a: number, b: number) => (a as number) + (b as number),
+              0
+            ) as number;
+            const currentValue = tooltipItem.raw as number;
+            const percentage = ((currentValue / total) * 100).toFixed(1);
+            return `${tooltipItem.label}: $${currentValue} (${percentage}%)`;
+          },
         },
       },
     },
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-      {/* Monthly Expenses Trend */}
-      <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">
-          Monthly Expenses Trend
-        </h3>
-        <div className="h-64">
-          <Line data={lineData} options={lineOptions} />
+    <>
+      {/* Monthly Expenses Trend and Category Pie Chart */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <div className="lg:col-span-2 bg-white rounded-lg shadow-sm p-6 border border-gray-200">
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">
+            Monthly Expenses Trend
+          </h3>
+          <div className="h-64">
+            <Line data={lineData} options={lineOptions} />
+          </div>
+        </div>
+
+        <div className="lg:col-span-1 bg-white rounded-lg shadow-sm p-6 border border-gray-200">
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">
+            Category-wise Expenses
+          </h3>
+          <div className="h-64">
+            <Pie data={pieData} options={pieOptions} />
+          </div>
         </div>
       </div>
 
-      {/* Category-wise Expenses */}
-      <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
+      {/* Monthly Category Expenses */}
+      <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-200 mb-8">
         <h3 className="text-lg font-semibold text-gray-900 mb-4">
-          Category-wise Expenses
+          Monthly Category-wise Expenses
         </h3>
-        <div className="h-64">
-          <Doughnut data={doughnutData} options={doughnutOptions} />
+        <div className="h-80">
+          <Bar data={monthlyGroupedData} options={stackedBarOptions} />
         </div>
       </div>
-    </div>
+    </>
   );
 }

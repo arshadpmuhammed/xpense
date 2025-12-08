@@ -1,7 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { X } from "lucide-react";
+import { useGetCategoriesQuery } from "@/lib/api/categoryApi";
+import { Expense } from "@/lib/data";
 
 interface AddExpenseModalProps {
   isOpen: boolean;
@@ -12,12 +14,14 @@ interface AddExpenseModalProps {
     description: string;
     date: string;
   }) => void;
+  editExpense?: Expense | null;
 }
 
 export default function AddExpenseModal({
   isOpen,
   onClose,
   onSubmit,
+  editExpense,
 }: AddExpenseModalProps) {
   const [formData, setFormData] = useState({
     category: "",
@@ -26,7 +30,32 @@ export default function AddExpenseModal({
     date: new Date().toISOString().split("T")[0],
   });
 
-  const categories = ["Food", "Transport", "Bills", "Entertainment", "Other"];
+  useEffect(() => {
+    if (editExpense) {
+      setFormData({
+        category: editExpense.category,
+        amount: editExpense.amount.toString(),
+        description: editExpense.description,
+        date: editExpense.date,
+      });
+    } else {
+      setFormData({
+        category: "",
+        amount: "",
+        description: "",
+        date: new Date().toISOString().split("T")[0],
+      });
+    }
+  }, [editExpense, isOpen]);
+
+  const { data: categoriesData } = useGetCategoriesQuery();
+  const categories = categoriesData?.map((cat) => cat.name) || [
+    "Food",
+    "Transport",
+    "Bills",
+    "Entertainment",
+    "Other",
+  ];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -66,7 +95,7 @@ export default function AddExpenseModal({
       <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl font-semibold text-gray-900">
-            Add New Expense
+            {editExpense ? "Edit Expense" : "Add New Expense"}
           </h2>
           <button
             onClick={onClose}
@@ -155,7 +184,7 @@ export default function AddExpenseModal({
               type="submit"
               className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
             >
-              Add Expense
+              {editExpense ? "Update Expense" : "Add Expense"}
             </button>
           </div>
         </form>

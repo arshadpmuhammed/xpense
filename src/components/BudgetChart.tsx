@@ -11,7 +11,6 @@ import {
   Legend,
 } from "chart.js";
 import { Bar } from "react-chartjs-2";
-import { BudgetData } from "@/lib/data";
 
 ChartJS.register(
   CategoryScale,
@@ -22,24 +21,17 @@ ChartJS.register(
   Legend
 );
 
-interface BudgetChartProps {
-  budgetData: BudgetData[];
+interface ExpenseChartProps {
+  expenseData: { category: string; spent: number }[];
 }
 
-export default function BudgetChart({ budgetData }: BudgetChartProps) {
+export default function ExpenseChart({ expenseData }: ExpenseChartProps) {
   const data = {
-    labels: budgetData.map((item) => item.category),
+    labels: expenseData.map((item) => item.category),
     datasets: [
       {
-        label: "Budget",
-        data: budgetData.map((item) => item.budget),
-        backgroundColor: "rgba(6, 182, 212, 0.8)",
-        borderRadius: 4,
-        maxBarThickness: 60,
-      },
-      {
-        label: "Spent",
-        data: budgetData.map((item) => item.spent),
+        label: "Expenses",
+        data: expenseData.map((item) => item.spent),
         backgroundColor: "rgba(59, 130, 246, 0.8)",
         borderRadius: 4,
         maxBarThickness: 60,
@@ -86,7 +78,7 @@ export default function BudgetChart({ budgetData }: BudgetChartProps) {
   return (
     <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-200 mb-8">
       <h3 className="text-lg font-semibold text-gray-900 mb-4">
-        Budget vs Expenses
+        Expenses Overview
       </h3>
       <div className="h-64">
         <Bar data={data} options={options} />
